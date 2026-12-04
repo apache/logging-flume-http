@@ -27,7 +27,7 @@ notifications:
   pullrequests_bot_dependabot: robots@logging.apache.org
   discussions: dev@logging.apache.org
 github:
-  description: "Apache Flume HTTP provides the HTTP Source and the HTTP Sink for Apache Flume"
+  description: "Apache Flume HTTP provides the HTTP source and the HTTP sink for Apache Flume."
   homepage: https://flume.apache.org/
   labels:
     - apache
