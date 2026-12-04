@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url>
+<loc>https://logging.apache.org/flume/2.x/http/download.html</loc>
+<lastmod>2026-12-04T10:20:49.614Z</lastmod>
+</url>
+<url>
+<loc>https://logging.apache.org/flume/2.x/http/index.html</loc>
+<lastmod>2026-12-04T10:20:49.614Z</lastmod>
+</url>
+<url>
+<loc>https://logging.apache.org/flume/2.x/http/release-notes.html</loc>
+<lastmod>2026-12-04T10:20:49.614Z</lastmod>
+</url>
+<url>
+<loc>https://logging.apache.org/flume/2.x/http/source.html</loc>
+<lastmod>2026-12-04T10:20:49.614Z</lastmod>
+</url>
+<url>
+<loc>https://logging.apache.org/flume/2.x/http/user-guide.html</loc>
+<lastmod>2026-12-04T10:20:49.614Z</lastmod>
+</url>
+</urlset>
