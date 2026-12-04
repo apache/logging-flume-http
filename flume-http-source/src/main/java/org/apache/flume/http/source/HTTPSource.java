@@ -16,6 +16,8 @@
  */
 package org.apache.flume.http.source;
 
+import aQute.bnd.annotation.Resolution;
+import aQute.bnd.annotation.spi.ServiceProvider;
 import com.google.common.base.Preconditions;
 import com.google.common.base.Throwables;
 import jakarta.servlet.http.HttpServlet;
@@ -28,12 +30,15 @@ import java.util.List;
 import java.util.Map;
 import org.apache.flume.Context;
 import org.apache.flume.EventDrivenSource;
+import org.apache.flume.Source;
 import org.apache.flume.conf.Configurable;
 import org.apache.flume.conf.FlumeBeanConfigurator;
 import org.apache.flume.event.Event;
 import org.apache.flume.exception.ChannelException;
 import org.apache.flume.instrumentation.SourceCounter;
 import org.apache.flume.source.SslContextAwareAbstractSource;
+import org.apache.flume.spi.AbstractComponentProvider;
+import org.apache.flume.spi.SourceProvider;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.eclipse.jetty.ee11.servlet.ServletContextHandler;
@@ -290,6 +295,17 @@ public class HTTPSource extends SslContextAwareAbstractSource implements EventDr
     private void handleDeprecatedParameter(Context context, String newParam, String oldParam) {
         if (!context.containsKey(newParam) && context.containsKey(oldParam)) {
             context.put(newParam, context.getString(oldParam));
+        }
+    }
+
+    /**
+     * Provides the {@code http} source type.
+     */
+    @ServiceProvider(value = SourceProvider.class, resolution = Resolution.OPTIONAL)
+    public static final class Provider extends AbstractComponentProvider<Source> implements SourceProvider {
+
+        public Provider() {
+            super("http", HTTPSource.class);
         }
     }
 }
