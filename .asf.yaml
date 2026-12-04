@@ -104,9 +104,9 @@ project:
     committee: logging
     name: Apache Flume HTTP
     description: |
-      Apache Flume HTTP provides the components that let Flume agents exchange events over HTTP: the HTTP source
-      accepts events over HTTP or HTTPS, with pluggable JSON and BLOB request handlers, and the HTTP sink forwards
-      events to an HTTP endpoint.
+      Apache Flume HTTP provides the components that let Flume agents exchange events over HTTP:
+      the HTTP source accepts events over HTTP or HTTPS, with pluggable JSON and BLOB request handlers,
+      and the HTTP sink forwards events to an HTTP endpoint.
 
       Apache Flume is a distributed, reliable, and available system for efficiently collecting, aggregating and
       moving large amounts of log data from many different sources to a centralized data store.
