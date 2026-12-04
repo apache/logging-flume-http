@@ -305,7 +305,7 @@ public class HTTPSource extends SslContextAwareAbstractSource implements EventDr
     public static final class Provider extends AbstractComponentProvider<Source> implements SourceProvider {
 
         public Provider() {
-            super("http", HTTPSource.class);
+            super("http", HTTPSource::new);
         }
     }
 }
