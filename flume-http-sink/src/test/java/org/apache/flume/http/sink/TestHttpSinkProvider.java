@@ -30,7 +30,7 @@ class TestHttpSinkProvider {
     void registersHttpSinkProvider() {
         Map<String, Class<?>> providers = new HashMap<>();
         for (SinkProvider provider : ServiceLoader.load(SinkProvider.class)) {
-            providers.put(provider.getName(), provider.getComponentClass());
+            providers.put(provider.getName(), provider.create().getClass());
         }
         assertEquals(HttpSink.class, providers.get("http"));
     }

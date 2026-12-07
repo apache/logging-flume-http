@@ -411,7 +411,7 @@ public class HttpSink extends AbstractSink implements Configurable {
     public static final class Provider extends AbstractComponentProvider<Sink> implements SinkProvider {
 
         public Provider() {
-            super("http", HttpSink.class);
+            super("http", HttpSink::new);
         }
     }
 }
