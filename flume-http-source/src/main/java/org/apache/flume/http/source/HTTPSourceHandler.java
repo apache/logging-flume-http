@@ -18,8 +18,8 @@ package org.apache.flume.http.source;
 
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.List;
-import org.apache.flume.Event;
 import org.apache.flume.conf.Configurable;
+import org.apache.flume.event.Event;
 
 /**
  *
