@@ -28,7 +28,7 @@ import java.nio.charset.UnsupportedCharsetException;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
-import org.apache.flume.Event;
+import org.apache.flume.event.Event;
 import org.apache.flume.event.JSONEvent;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
