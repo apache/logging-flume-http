@@ -54,6 +54,11 @@ updates:
       # No group matches major updates, so each one gets a separate PR.
       maven-minor-updates:
         update-types: [ "minor", "patch" ]
+    ignore:
+      # `flume-http-sink` pins Jetty to 12.0.x for its tests: `wiremock-jetty12` is binary-incompatible with Jetty 12.1.
+      # Remove once WireMock supports Jetty 12.1.
+      - dependency-name: "org.eclipse.jetty:*"
+        update-types: [ "version-update:semver-minor" ]
     target-branch: "main"
     registries:
       - maven-central
