@@ -49,7 +49,7 @@ Apache Flume HTTP is open-sourced under the Apache Software Foundation License v
 
 The Flume 2.x guide and FAQ are available here:
 
-* https://flume.apache.org/
+* https://flume.apache.org/2.x/http/
 
 ## Compiling Flume HTTP
 
