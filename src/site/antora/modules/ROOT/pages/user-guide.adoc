@@ -157,6 +157,71 @@ JSON::
 ----
 ====
 
+[#http-source-request-size]
+=== Request size
+
+The HTTP source does not limit the size of a request.
+The handlers keep each request in memory until its events are committed to the channel:
+`BLOBHandler`, for example, holds the whole body of the request, briefly twice while it creates the event.
+Size the heap of the agent for the largest requests its clients send.
+If requests must be limited in size, use a reverse proxy in front of the source.
+
+[#http-source-event-headers]
+=== Event headers
+
+The handlers take the headers of the events from the request:
+`JSONHandler` from the `headers` object of each event, and `BLOBHandler` from the request parameters.
+Most headers are data that Flume components pass along, but some of them control how Flume components process and route the events:
+
+* the `timestamp` header, used by the date escape sequences of sinks and by several serializers,
+* the headers named in `%{name}` escape sequences, such as those in HDFS paths, topics or index names,
+* the headers named in the configuration of selectors, interceptors and sinks, such as the `header` property of the multiplexing selector,
+* the headers of Flume components, whose names start with `flume.`, such as `flume.avro.schema.url`.
+
+To keep clients from setting these headers, remove them with a `remove_header` interceptor before the events reach the channel selector.
+Its `matching` property takes a regular expression that matches the header names to remove:
+
+[tabs]
+====
+Properties::
++
+[source,properties]
+----
+a1.sources.r1.interceptors = i1
+a1.sources.r1.interceptors.i1.type = remove_header
+a1.sources.r1.interceptors.i1.matching = timestamp|flume\\..*
+----
+
+YAML::
++
+[source,yaml]
+----
+a1:
+  sources:
+    r1:
+      interceptors: i1
+      interceptors.i1.type: remove_header
+      interceptors.i1.matching: "timestamp|flume\\..*"
+----
+
+JSON::
++
+[source,json]
+----
+"a1": {
+  "sources": {
+    "r1": {
+      "interceptors": "i1",
+      "interceptors.i1.type": "remove_header",
+      "interceptors.i1.matching": "timestamp|flume\\..*"
+    }
+  }
+}
+----
+====
+
+Add to the expression the names of the headers that the configuration of your agent uses.
+
 === JSONHandler
 
 A handler is provided out of the box which can handle events represented in
