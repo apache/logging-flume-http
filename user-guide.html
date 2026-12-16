@@ -392,6 +392,100 @@ a1.sources.r1.ServerConnector.idleTimeout = 300</code></pre>
 </div>
 </div>
 <div class="sect2">
+<h3 id="http-source-request-size"><a class="anchor" href="#http-source-request-size"></a>Request size</h3>
+<div class="paragraph">
+<p>The HTTP source does not limit the size of a request.
+The handlers keep each request in memory until its events are committed to the channel:
+<code>BLOBHandler</code>, for example, holds the whole body of the request, briefly twice while it creates the event.
+Size the heap of the agent for the largest requests its clients send.
+If requests must be limited in size, use a reverse proxy in front of the source.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="http-source-event-headers"><a class="anchor" href="#http-source-event-headers"></a>Event headers</h3>
+<div class="paragraph">
+<p>The handlers take the headers of the events from the request:
+<code>JSONHandler</code> from the <code>headers</code> object of each event, and <code>BLOBHandler</code> from the request parameters.
+Most headers are data that Flume components pass along, but some of them control how Flume components process and route the events:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>the <code>timestamp</code> header, used by the date escape sequences of sinks and by several serializers,</p>
+</li>
+<li>
+<p>the headers named in <code>%{name}</code> escape sequences, such as those in HDFS paths, topics or index names,</p>
+</li>
+<li>
+<p>the headers named in the configuration of selectors, interceptors and sinks, such as the <code>header</code> property of the multiplexing selector,</p>
+</li>
+<li>
+<p>the headers of Flume components, whose names start with <code>flume.</code>, such as <code>flume.avro.schema.url</code>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>To keep clients from setting these headers, remove them with a <code>remove_header</code> interceptor before the events reach the channel selector.
+Its <code>matching</code> property takes a regular expression that matches the header names to remove:</p>
+</div>
+<div id="_tabs_2" class="openblock tabs is-sync is-loading">
+<div class="content">
+<div class="ulist tablist">
+<ul>
+<li id="_tabs_2_properties" class="tab">
+<p>Properties</p>
+</li>
+<li id="_tabs_2_yaml" class="tab">
+<p>YAML</p>
+</li>
+<li id="_tabs_2_json" class="tab">
+<p>JSON</p>
+</li>
+</ul>
+</div>
+<div id="_tabs_2_properties--panel" class="tabpanel" aria-labelledby="_tabs_2_properties">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-properties hljs" data-lang="properties">a1.sources.r1.interceptors = i1
+a1.sources.r1.interceptors.i1.type = remove_header
+a1.sources.r1.interceptors.i1.matching = timestamp|flume\\..*</code></pre>
+</div>
+</div>
+</div>
+<div id="_tabs_2_yaml--panel" class="tabpanel" aria-labelledby="_tabs_2_yaml">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">a1:
+  sources:
+    r1:
+      interceptors: i1
+      interceptors.i1.type: remove_header
+      interceptors.i1.matching: "timestamp|flume\\..*"</code></pre>
+</div>
+</div>
+</div>
+<div id="_tabs_2_json--panel" class="tabpanel" aria-labelledby="_tabs_2_json">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-json hljs" data-lang="json">"a1": {
+  "sources": {
+    "r1": {
+      "interceptors": "i1",
+      "interceptors.i1.type": "remove_header",
+      "interceptors.i1.matching": "timestamp|flume\\..*"
+    }
+  }
+}</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>Add to the expression the names of the headers that the configuration of your agent uses.</p>
+</div>
+</div>
+<div class="sect2">
 <h3 id="_jsonhandler"><a class="anchor" href="#_jsonhandler"></a>JSONHandler</h3>
 <div class="paragraph">
 <p>A handler is provided out of the box which can handle events represented in
@@ -588,22 +682,22 @@ HTTP endpoint.</p>
 <div class="paragraph">
 <p>Example for agent named a1:</p>
 </div>
-<div id="_tabs_2" class="openblock tabs is-sync is-loading">
+<div id="_tabs_3" class="openblock tabs is-sync is-loading">
 <div class="content">
 <div class="ulist tablist">
 <ul>
-<li id="_tabs_2_properties" class="tab">
+<li id="_tabs_3_properties" class="tab">
 <p>Properties</p>
 </li>
-<li id="_tabs_2_yaml" class="tab">
+<li id="_tabs_3_yaml" class="tab">
 <p>YAML</p>
 </li>
-<li id="_tabs_2_json" class="tab">
+<li id="_tabs_3_json" class="tab">
 <p>JSON</p>
 </li>
 </ul>
 </div>
-<div id="_tabs_2_properties--panel" class="tabpanel" aria-labelledby="_tabs_2_properties">
+<div id="_tabs_3_properties--panel" class="tabpanel" aria-labelledby="_tabs_3_properties">
 <div class="listingblock">
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-properties hljs" data-lang="properties">a1.channels = c1
@@ -627,7 +721,7 @@ a1.sinks.k1.incrementMetrics.200 = true</code></pre>
 </div>
 </div>
 </div>
-<div id="_tabs_2_yaml--panel" class="tabpanel" aria-labelledby="_tabs_2_yaml">
+<div id="_tabs_3_yaml--panel" class="tabpanel" aria-labelledby="_tabs_3_yaml">
 <div class="listingblock">
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">a1:
@@ -656,7 +750,7 @@ a1.sinks.k1.incrementMetrics.200 = true</code></pre>
 </div>
 </div>
 </div>
-<div id="_tabs_2_json--panel" class="tabpanel" aria-labelledby="_tabs_2_json">
+<div id="_tabs_3_json--panel" class="tabpanel" aria-labelledby="_tabs_3_json">
 <div class="listingblock">
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-json hljs" data-lang="json">"a1": {
