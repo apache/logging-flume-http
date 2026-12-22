@@ -21,9 +21,9 @@
 
   <parent>
     <groupId>org.apache.flume</groupId>
-    <artifactId>flume-http</artifactId>
+    <artifactId>flume-http-parent</artifactId>
     <version>${revision}</version>
-    <relativePath>../pom.xml</relativePath>
+    <relativePath>../flume-http-parent</relativePath>
   </parent>
 
   <artifactId>flume-http-source</artifactId>
