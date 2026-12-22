@@ -3,5 +3,7 @@
        xmlns="https://logging.apache.org/xml/ns"
        xsi:schemaLocation="https://logging.apache.org/xml/ns https://logging.apache.org/xml/ns/log4j-changelog-0.xsd"
        type="changed">
-  <description format="asciidoc">Register the `http` source and sink through the `org.apache.flume.spi` service provider interfaces.</description>
+  <issue id="14" link="https://github.com/apache/logging-flume-http/pull/14"/>
+  <issue id="15" link="https://github.com/apache/logging-flume-http/pull/15"/>
+  <description format="asciidoc">Register the `http` type aliases of the source and sink with `ServiceLoader`</description>
 </entry>
