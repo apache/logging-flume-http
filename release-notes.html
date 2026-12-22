@@ -116,14 +116,17 @@
 <h2 id="release-notes-2-x-x"><a class="anchor" href="#release-notes-2-x-x"></a>2.x.x</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>This is the first release of Apache Flume HTTP, which contains the HTTP source and the HTTP sink moved out of the main Flume repository.</p>
+<p>This is the first release of Apache Flume HTTP, which contains the HTTP source (<code>flume-http-source</code>) and the HTTP sink (<code>flume-http-sink</code>), moved out of the main Flume repository in Flume 2.0.0.</p>
+</div>
+<div class="paragraph">
+<p>It requires Flume 2.0.0 or later.</p>
 </div>
 <div class="sect2">
 <h3 id="release-notes-2-x-x-added"><a class="anchor" href="#release-notes-2-x-x-added"></a>Added</h3>
 <div class="ulist">
 <ul>
 <li>
-<p>Add <code>flume-http-source</code> and <code>flume-http-sink</code>, moved out of the main Flume repository (<a href="https://github.com/apache/logging-flume-http/pull/2">2</a>)</p>
+<p>Add the HTTP source and sink, moved out of the main Flume repository and published as <code>org.apache.flume:flume-http-source</code> and <code>org.apache.flume:flume-http-sink</code>, which depend on <code>flume-sdk</code> and <code>flume-core</code> (<a href="https://github.com/apache/logging-flume/pull/430">430</a>, <a href="https://github.com/apache/logging-flume/pull/444">444</a>, <a href="https://github.com/apache/logging-flume/pull/503">503</a>, <a href="https://github.com/apache/logging-flume-http/pull/2">2</a>, <a href="https://github.com/apache/logging-flume-http/pull/11">11</a>)</p>
 </li>
 </ul>
 </div>
@@ -133,10 +136,10 @@
 <div class="ulist">
 <ul>
 <li>
-<p>Register the <code>http</code> source and sink through the <code>org.apache.flume.spi</code> service provider interfaces.</p>
+<p>Register the <code>http</code> type aliases of the source and sink with <code>ServiceLoader</code> (<a href="https://github.com/apache/logging-flume-http/pull/14">14</a>, <a href="https://github.com/apache/logging-flume-http/pull/15">15</a>)</p>
 </li>
 <li>
-<p>Depend on the renamed Flume core artifacts <code>flume-sdk</code> and <code>flume-core</code>, and update the imports of the classes moved by the removal of split packages.</p>
+<p>Log through the Log4j API instead of SLF4J (<a href="https://github.com/apache/logging-flume/pull/459">459</a>, <a href="https://github.com/apache/logging-flume-http/pull/2">2</a>)</p>
 </li>
 </ul>
 </div>
@@ -156,22 +159,7 @@
 <div class="ulist">
 <ul>
 <li>
-<p>Update <code>org.eclipse.jetty:jetty-http</code> to version <code>12.0.42</code> (<a href="https://github.com/apache/logging-flume-http/pull/17">17</a>)</p>
-</li>
-<li>
-<p>Update <code>org.eclipse.jetty:jetty-io</code> to version <code>12.0.42</code> (<a href="https://github.com/apache/logging-flume-http/pull/17">17</a>)</p>
-</li>
-<li>
-<p>Update <code>org.eclipse.jetty:jetty-security</code> to version <code>12.0.42</code> (<a href="https://github.com/apache/logging-flume-http/pull/17">17</a>)</p>
-</li>
-<li>
-<p>Update <code>org.eclipse.jetty:jetty-server</code> to version <code>12.0.42</code> (<a href="https://github.com/apache/logging-flume-http/pull/17">17</a>)</p>
-</li>
-<li>
-<p>Update <code>org.eclipse.jetty:jetty-util</code> to version <code>12.0.42</code> (<a href="https://github.com/apache/logging-flume-http/pull/17">17</a>)</p>
-</li>
-<li>
-<p>Update <code>org.junit:junit-bom</code> to version <code>6.1.3</code> (<a href="https://github.com/apache/logging-flume-http/pull/10">10</a>)</p>
+<p>Update Jetty to version <code>12.1.15</code> (<a href="https://github.com/apache/logging-flume/pull/445">445</a>, <a href="https://github.com/apache/logging-flume/pull/546">546</a>)</p>
 </li>
 </ul>
 </div>
