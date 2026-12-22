@@ -3,5 +3,6 @@
        xmlns="https://logging.apache.org/xml/ns"
        xsi:schemaLocation="https://logging.apache.org/xml/ns https://logging.apache.org/xml/ns/log4j-changelog-0.xsd"
        type="added">
+  <issue id="24" link="https://github.com/apache/logging-flume-http/pull/24"/>
   <description format="asciidoc">Add the `flume-http-bom` BOM, which aligns the versions of the Flume HTTP artifacts</description>
 </entry>
