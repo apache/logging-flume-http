@@ -44,7 +44,7 @@
   <properties>
 
     <!-- Keep in sync with `flume-http-project` -->
-    <revision>2.0.0-SNAPSHOT</revision>
+    <revision>2.0.0</revision>
 
     <!-- These artifacts were never released before -->
     <bnd.baseline.fail.on.missing>false</bnd.baseline.fail.on.missing>
