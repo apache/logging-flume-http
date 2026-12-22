@@ -144,7 +144,6 @@ project:
   - platform: maven
     owner_namespace: org.apache.flume
     packages:
-    - flume-http-bom
     - flume-http-parent
     - flume-http-sink
     - flume-http-source
