@@ -51,7 +51,7 @@ The authenticity of the Apache Flume HTTP binary release is independently verifi
 https://github.com/jvm-repo-rebuild/reproducible-central[Reproducible Builds for Maven Central Repository]
 project.
 You can check the reproducibility status of the artifacts on their
-https://github.com/jvm-repo-rebuild/reproducible-central/blob/master/content/org/apache/flume/flume-http/README.md[`org.apache.flume:flume-http` RB check] page.
+https://github.com/jvm-repo-rebuild/reproducible-central/blob/master/content/org/apache/flume/flume-http-parent/README.md[`org.apache.flume:flume-http-parent` RB check] page.
 ====
 
 [#previous-releases]
