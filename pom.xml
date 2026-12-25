@@ -47,7 +47,7 @@
 
   <properties>
 
-    <revision>2.0.0</revision>
+    <revision>2.1.0-SNAPSHOT</revision>
 
     <!-- These artifacts were never released before -->
     <bnd.baseline.fail.on.missing>false</bnd.baseline.fail.on.missing>
