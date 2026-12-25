@@ -23,7 +23,6 @@
     <groupId>org.apache.flume</groupId>
     <artifactId>flume-http-parent</artifactId>
     <version>${revision}</version>
-    <relativePath>../flume-http-parent</relativePath>
   </parent>
 
   <artifactId>flume-http-sink</artifactId>
